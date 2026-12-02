@@ -24,6 +24,10 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
 
+      - name: Enable premium for self-build
+        working-directory: android
+        run: echo "DEBUG_PREMIUM=true" > local.properties
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
